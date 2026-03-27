@@ -1,0 +1,138 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background-color: #000; /* خلفية سوداء خارج الإطار */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.hero-section {
+    width: 95%;
+    height: 90vh;
+    background: linear-gradient(135deg, #4b0082, #2a0045); /* تدرج أرجواني */
+    border-radius: 40px;
+    position: relative;
+    overflow: hidden;
+    color: white;
+    display: flex;
+    flex-direction: column;
+}
+
+/* التنسيق العلوي */
+.navbar {
+    padding: 30px 50px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: #ddd;
+    text-decoration: none;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #fff;
+    text-shadow: 0 0 10px rgba(255,255,255,0.5);
+}
+
+/* المحتوى */
+.container {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    flex: 1;
+    padding: 0 50px;
+}
+
+.text-side {
+    max-width: 500px;
+    text-align: left; /* أو right حسب لغة المحتوى */
+}
+
+.text-side h1 {
+    font-size: 80px;
+    margin-bottom: 0;
+    font-weight: bold;
+}
+
+.text-side h3 {
+    font-size: 20px;
+    color: #ccc;
+    margin-bottom: 30px;
+}
+
+.text-side p {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #eee;
+}
+
+.image-side img {
+    max-width: 100%;
+    height: auto;
+    /* لإعطاء تأثير توهج خلف الصورة */
+    filter: drop-shadow(0 0 20px rgba(255, 100, 255, 0.3));
+}
+
+.cta-btn {
+    margin-top: 20px;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 25px;
+    background: #fff;
+    color: #4b0082;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.cta-btn:hover {
+    background: #eee;
+    transform: scale(1.05);
+}
+/* 1. تعريف الحركة المدمجة (العوم + التوهج) */
+@keyframes floatAndGlow {
+    0% {
+        transform: translateY(0px) scale(1);
+        filter: drop-shadow(0 0 10px rgba(160, 32, 240, 0.4));
+    }
+    50% {
+        /* عند المنتصف: ترتفع الصورة قليلاً، تكبر بسيطاً، ويزيد التوهج */
+        transform: translateY(-20px) scale(1.02);
+        filter: drop-shadow(0 0 30px rgba(160, 32, 240, 0.8));
+    }
+    100% {
+        transform: translateY(0px) scale(1);
+        filter: drop-shadow(0 0 10px rgba(160, 32, 240, 0.4));
+    }
+}
+
+/* 2. تطبيق الحركة على الصورة */
+.image-side img {
+    width: 100%; /* أو الحجم الذي تراه مناسباً */
+    max-width: 500px;
+    display: block;
+    margin: auto;
+    
+    /* استدعاء الحركة: تستغرق 5 ثوانٍ، تتكرر للأبد، وبسلاسة */
+    animation: floatAndGlow 5s ease-in-out infinite;
+    
+    /* تحسين جودة الصورة أثناء الحركة */
+    backface-visibility: hidden;
+    will-change: transform, filter;
+}
